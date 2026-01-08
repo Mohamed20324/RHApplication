@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Espace RH</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            /* Fond dégradé subtil bleu-gris */
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            border-radius: 20px; /* Bords bien arrondis */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); /* Ombre douce et large */
+            border: none;
+        }
+
+        .brand-logo {
+            width: 60px;
+            height: 60px;
+            background-color: #0d6efd; /* Bleu Bootstrap */
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 20px auto;
+        }
+
+        .login-title {
+            font-weight: 600;
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            color: #777;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        /* Style des champs "Floating" */
+        .form-floating > .form-control {
+            border-radius: 10px;
+            border: 1px solid #e1e1e1;
+        }
+
+        .form-floating > .form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+        }
+
+        .btn-primary {
+            height: 50px;
+            border-radius: 10px;
+            font-weight: 500;
+            font-size: 1rem;
+            background-color: #0d6efd;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+            transform: translateY(-2px); /* Petit effet de levier au survol */
+            box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 18px;
+            cursor: pointer;
+            color: #777;
+            z-index: 10;
+        }
+
+        .alert-custom {
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+
+    <div class="brand-logo">
+        <i class="fas fa-users-cog"></i>
+    </div>
+
+    <h4 class="login-title">Bienvenue</h4>
+    <p class="login-subtitle">Connectez-vous à l'espace RH</p>
+
+    <div th:if="${param.error}" class="alert alert-danger alert-custom text-center py-2" role="alert">
+        <small><i class="fas fa-exclamation-circle me-1"></i> Identifiants incorrects</small>
+    </div>
+    <div th:if="${param.logout}" class="alert alert-success alert-custom text-center py-2" role="alert">
+        <small>Déconnecté avec succès</small>
+    </div>
+
+    <form th:action="@{/login}" method="post">
+
+        <div class="form-floating mb-3">
+            <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+            <label for="email">Adresse Email</label>
+        </div>
+
+        <div class="form-floating mb-4 position-relative">
+            <input type="password" class="form-control" id="password" name="password" placeholder="Mot de passe" required>
+            <label for="password">Mot de passe</label>
+            <i class="far fa-eye password-toggle" id="toggleIcon" onclick="togglePassword()"></i>
+        </div>
+
+        <div class="d-grid">
+            <button type="submit" class="btn btn-primary">Se connecter</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    function togglePassword() {
+        const passwordInput = document.getElementById('password');
+        const toggleIcon = document.getElementById('toggleIcon');
+
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            toggleIcon.classList.remove('fa-eye');
+            toggleIcon.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            toggleIcon.classList.remove('fa-eye-slash');
+            toggleIcon.classList.add('fa-eye');
+        }
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

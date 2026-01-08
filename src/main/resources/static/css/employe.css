@@ -1,0 +1,101 @@
+:root {
+  --emp-primary: #0d6efd;
+  --emp-dark: #0a58ca;
+  --emp-accent: #dc3545;
+  --emp-bg: #f4f6f9;
+  --emp-font: "Poppins", sans-serif;
+}
+
+.employe-theme {
+  font-family: var(--emp-font);
+  background-color: var(--emp-bg);
+}
+
+.employe-theme .navbar {
+  background-color: var(--emp-primary) !important;
+}
+
+.employe-theme .navbar .navbar-brand {
+  color: #fff !important;
+  font-weight: 700;
+}
+
+.employe-theme .hero-card {
+  background: linear-gradient(
+    135deg,
+    var(--emp-primary) 0%,
+    var(--emp-dark) 100%
+  );
+  color: white;
+  border-radius: 15px;
+  padding: 40px;
+  margin-bottom: 30px;
+}
+
+.employe-theme .info-card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.employe-theme .info-card:hover {
+  transform: translateY(-5px);
+}
+
+.employe-theme .btn-primary {
+  background-color: var(--emp-primary) !important;
+  border-color: var(--emp-primary) !important;
+}
+
+.employe-theme .btn-outline-primary {
+  color: var(--emp-primary) !important;
+  border-color: var(--emp-primary) !important;
+}
+
+.employe-theme .btn-light {
+  background-color: #fff !important;
+  color: var(--emp-primary) !important;
+  font-weight: 600 !important;
+}
+
+.employe-theme .btn-light:hover {
+  background-color: #f8f9fa !important;
+}
+
+.employe-theme .bg-primary {
+  background-color: var(--emp-primary) !important;
+}
+
+.employe-theme .bg-danger {
+  background-color: var(--emp-accent) !important;
+}
+
+.employe-theme .badge.bg-primary {
+  background-color: var(--emp-primary) !important;
+}
+
+.employe-theme .alert-success {
+  background-color: #d1e7dd;
+  border-color: #badbcc;
+  color: #0f5132;
+}
+
+.employe-theme .rounded-pill {
+  border-radius: 50rem !important;
+}
+
+.employe-theme h1,
+.employe-theme h2,
+.employe-theme h3,
+.employe-theme h4,
+.employe-theme h5,
+.employe-theme h6 {
+  font-weight: 600;
+}
+
+@media (max-width: 576px) {
+  .employe-theme .hero-card {
+    padding: 25px;
+  }
+}

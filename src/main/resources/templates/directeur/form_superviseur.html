@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Superviseur - RH</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f4f6f9; }
+        .form-card { border: none; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); padding: 40px; background: white; }
+        .form-floating > .form-control, .form-floating > .form-select { border-radius: 10px; }
+        .form-floating > .form-control:focus, .form-floating > .form-select:focus { border-color: #198754; box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.1); }
+        .btn-success { border-radius: 10px; padding: 12px; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="form-card">
+                <h3 class="fw-bold text-success mb-4 text-center"
+                    th:text="${superviseur.id > 0 ? 'Modification Superviseur' : 'Nouveau Superviseur'}">
+                    Titre
+                </h3>
+
+                <form th:action="@{/directeur/superviseurs/save}" th:object="${superviseur}" method="post">
+
+                    <input type="hidden" th:field="*{id}" />
+
+                    <div class="row g-3">
+                        <div class="col-md-6 form-floating mb-3">
+                            <input type="text" class="form-control" id="nom" th:field="*{nom}" placeholder="Nom" required>
+                            <label for="nom" class="ps-4">Nom</label>
+                        </div>
+                        <div class="col-md-6 form-floating mb-3">
+                            <input type="text" class="form-control" id="prenom" th:field="*{prenom}" placeholder="Prénom" required>
+                            <label for="prenom" class="ps-4">Prénom</label>
+                        </div>
+
+                        <div class="col-md-6 form-floating mb-3">
+                            <input type="email" class="form-control" id="email" th:field="*{email}" placeholder="Email" required>
+                            <label for="email" class="ps-4">Email professionnel</label>
+                        </div>
+                        <div class="col-md-6 form-floating mb-3">
+                            <input type="text" class="form-control" id="password" th:field="*{password}" placeholder="Mot de passe" required>
+                            <label for="password" class="ps-4">Mot de passe</label>
+                        </div>
+
+                        <div class="col-md-6 form-floating mb-3">
+                            <input type="date" class="form-control" id="dateRecrutement" th:field="*{dateRecrutement}" required>
+                            <label for="dateRecrutement" class="ps-4">Date de recrutement</label>
+                        </div>
+
+                        <div class="col-md-6 form-floating mb-3">
+                            <input type="number" step="0.01" class="form-control" id="salaireBase" th:field="*{salaireBase}" placeholder="Salaire" required>
+                            <label for="salaireBase" class="ps-4">Salaire de base (DH)</label>
+                        </div>
+
+                        <div class="col-md-6 form-floating mb-3">
+                            <select class="form-select" id="grade" th:field="*{grade}" required>
+                                <option value="" selected>Choisir le grade...</option>
+                                <option value="Senior">Senior</option>
+                                <option value="Junior">Junior</option>
+                            </select>
+                            <label for="grade" class="ps-4">Grade</label>
+                        </div>
+
+                        <div class="col-md-6 form-floating mb-3">
+                            <input type="text" class="form-control" id="equipe" th:field="*{nomEquipe}" placeholder="Equipe" required>
+                            <label for="equipe" class="ps-4">Nom de l'équipe (ex: Alpha)</label>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-success btn-lg">Enregistrer le superviseur</button>
+                        <a href="/directeur/superviseurs" class="btn btn-light text-muted">Annuler</a>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

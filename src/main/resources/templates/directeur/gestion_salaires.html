@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion Salaires - RH</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f4f6f9; }
+        .navbar-top { background-color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .card-finance { border: none; border-radius: 15px; background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%); color: white; }
+        .nav-tabs .nav-link { color: #6c757d; font-weight: 500; border: none; padding: 15px 25px; font-size: 1.1rem; }
+        .nav-tabs .nav-link.active { color: #0d6efd; border-bottom: 3px solid #0d6efd; background: transparent; }
+        .tab-content { background: white; border-radius: 0 0 15px 15px; padding: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 1px solid #dee2e6; }
+        .salary-text { font-family: 'Consolas', 'Monaco', monospace; font-weight: bold; color: #2c3e50; }
+        .badge-grade { font-size: 0.75em; padding: 5px 8px; }
+        .prime-box { background-color: #f8f9fa; border-left: 3px solid #0d6efd; padding: 5px 10px; border-radius: 4px; font-size: 0.85rem; }
+        .prime-row { display: flex; justify-content: space-between; margin-bottom: 2px; }
+        .prime-label { color: #6c757d; font-size: 0.8em; }
+        .prime-val { font-weight: 600; color: #198754; font-size: 0.9em;}
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light navbar-top sticky-top px-4 py-3 mb-4">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold text-primary" href="/directeur/dashboard">
+            <i class="fas fa-chart-line me-2"></i>Finance RH
+        </a>
+        <div class="d-flex align-items-center">
+            <a href="/directeur/dashboard" class="btn btn-link text-decoration-none text-muted me-3">
+                <i class="fas fa-arrow-left me-1"></i> Dashboard
+            </a>
+            <a href="/logout" class="btn btn-outline-danger btn-sm rounded-pill px-3">Déconnexion</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-4">
+
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card card-finance p-4 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-1 opacity-75 text-uppercase ls-1">Masse Salariale Mensuelle Totale</h6>
+                        <h1 class="fw-bold mb-0 display-5">
+                            <span th:text="${#numbers.formatDecimal(totalSalaires, 1, 'WHITESPACE', 2, 'COMMA')}">0</span>
+                            <span class="fs-4 opacity-75">DH</span>
+                        </h1>
+                    </div>
+                    <div class="text-end opacity-25">
+                        <i class="fas fa-coins fa-4x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="sup-tab" data-bs-toggle="tab" data-bs-target="#superviseurs" type="button" role="tab">
+                <i class="fas fa-user-tie me-2"></i>Superviseurs (Cadres)
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="emp-tab" data-bs-toggle="tab" data-bs-target="#employes" type="button" role="tab">
+                <i class="fas fa-users me-2"></i>Employés Standard
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content bg-white" id="myTabContent">
+
+        <div class="tab-pane fade show active" id="superviseurs" role="tabpanel">
+            <table id="tableSuperviseurs" class="table table-hover align-middle w-100">
+                <thead class="table-light">
+                <tr>
+                    <th>Identité</th>
+                    <th>Grade</th>
+                    <th>Salaire Base</th>
+                    <th>Détail Primes</th>
+                    <th>Total Brut</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="sup : ${superviseurs}">
+                    <td>
+                        <div class="fw-bold text-dark" th:text="${sup.nom + ' ' + sup.prenom}">Nom</div>
+                        <small class="text-muted" th:text="${sup.email}">Email</small>
+                    </td>
+                    <td>
+                        <span th:if="${sup.grade == 'Senior'}" class="badge bg-primary badge-grade">SENIOR</span>
+                        <span th:if="${sup.grade == 'Junior'}" class="badge bg-info text-dark badge-grade">JUNIOR</span>
+                        <span th:if="${sup.grade == null}" class="badge bg-secondary badge-grade">N/A</span>
+                    </td>
+                    <td class="salary-text text-secondary" th:text="${#numbers.formatDecimal(sup.salaireBase, 0, 'WHITESPACE', 0, 'COMMA')} + ' DH'"></td>
+
+                    <td>
+                        <div class="prime-box">
+                            <div class="prime-row">
+                                <span class="prime-label">Ancienneté:</span>
+                                <span class="prime-val" th:text="${#numbers.formatDecimal(sup.getMontantPrime() - sup.getPrimeGrade(), 0, 'WHITESPACE', 0, 'COMMA')}"></span>
+                            </div>
+                            <div class="prime-row border-top pt-1 mt-1">
+                                <span class="prime-label">Grade:</span>
+                                <span class="prime-val text-primary" th:text="${#numbers.formatDecimal(sup.getPrimeGrade(), 0, 'WHITESPACE', 0, 'COMMA')}"></span>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td class="salary-text fs-5 text-dark"
+                        th:text="${#numbers.formatDecimal(sup.salaireBase + sup.getMontantPrime(), 1, 'WHITESPACE', 2, 'COMMA')} + ' DH'">
+                    </td>
+
+                    <td class="text-end">
+                        <a th:href="@{/directeur/salaires/fiche(id=${sup.id}, type='sup')}" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-file-invoice me-1"></i> Fiche
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tab-pane fade" id="employes" role="tabpanel">
+            <table id="tableEmployes" class="table table-hover align-middle w-100">
+                <thead class="table-light">
+                <tr>
+                    <th>Employé</th>
+                    <th>Fonction</th>
+                    <th>Salaire Base</th>
+                    <th>Prime Ancienneté</th>
+                    <th>Total Brut</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="emp : ${employes}">
+                    <td>
+                        <div class="fw-bold" th:text="${emp.nom + ' ' + emp.prenom}">Nom</div>
+                        <div class="small text-muted">ID: <span th:text="${emp.id}"></span></div>
+                    </td>
+                    <td><span class="badge bg-light text-dark border" th:text="${emp.fonction}">Poste</span></td>
+
+                    <td class="salary-text text-secondary" th:text="${#numbers.formatDecimal(emp.salaireBase, 0, 'WHITESPACE', 0, 'COMMA')} + ' DH'"></td>
+
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <span class="fw-bold text-success me-2" th:text="${#numbers.formatDecimal(emp.getMontantPrime(), 0, 'WHITESPACE', 0, 'COMMA')} + ' DH'"></span>
+                            <small class="text-muted" th:text="'(' + ${#numbers.formatDecimal(emp.getTauxAnciennete() * 100, 0, 0)} + '%)'"></small>
+                        </div>
+                    </td>
+
+                    <td class="salary-text fs-5 text-dark"
+                        th:text="${#numbers.formatDecimal(emp.salaireBase + emp.getMontantPrime(), 1, 'WHITESPACE', 2, 'COMMA')} + ' DH'">
+                    </td>
+
+                    <td class="text-end">
+                        <a th:href="@{/directeur/salaires/fiche(id=${emp.id}, type='emp')}" target="_blank" class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-print me-1"></i> Fiche
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        const frenchLang = {
+            "sEmptyTable":     "Aucune donnée disponible dans le tableau",
+            "sInfo":           "Affichage de _START_ à _END_ sur _TOTAL_ entrées",
+            "sInfoEmpty":      "Affichage de 0 à 0 sur 0 entrée",
+            "sInfoFiltered":   "(filtré à partir de _MAX_ entrées au total)",
+            "sLengthMenu":     "Afficher _MENU_ entrées",
+            "sLoadingRecords": "Chargement...",
+            "sProcessing":     "Traitement...",
+            "sSearch":         "Rechercher :",
+            "sZeroRecords":    "Aucun enregistrement correspondant trouvé",
+            "oPaginate": {
+                "sFirst":    "Premier",
+                "sLast":     "Dernier",
+                "sNext":     "Suivant",
+                "sPrevious": "Précédent"
+            }
+        };
+
+        $('#tableSuperviseurs').DataTable({
+            language: frenchLang,
+            pageLength: 5,
+            lengthMenu: [5, 10, 25, 50]
+        });
+
+        $('#tableEmployes').DataTable({
+            language: frenchLang,
+            pageLength: 5,
+            lengthMenu: [5, 10, 25, 50]
+        });
+    });
+</script>
+
+</body>
+</html>

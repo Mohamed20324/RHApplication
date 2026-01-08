@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Fiche de Paie</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #525659;
+            font-family: 'Arial', sans-serif;
+        }
+        .page-a4 {
+            background: white;
+            width: 210mm;
+            min-height: 297mm;
+            margin: 20px auto;
+            padding: 20mm;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        .company-header {
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .table-paie th {
+            background-color: #f0f0f0;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+        .total-box {
+            border: 2px solid #000;
+            background-color: #e9ecef;
+            padding: 10px;
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        /* Cacher les éléments inutiles lors de l'impression */
+        @media print {
+            body { background-color: white; margin: 0; }
+            .page-a4 { margin: 0; box-shadow: none; width: 100%; height: auto; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container text-center mt-3 no-print">
+    <a href="/directeur/salaires" class="btn btn-secondary">Retour aux salaires</a>
+    <button onclick="window.print()" class="btn btn-primary">Imprimer</button>
+</div>
+
+<div class="page-a4">
+
+    <div class="row company-header align-items-center">
+        <div class="col-6">
+            <h2 class="fw-bold text-uppercase">RH Application</h2>
+            <p class="mb-0">123, Avenue des FAR, Fès<br>Maroc</p>
+        </div>
+        <div class="col-6 text-end">
+            <h4 class="text-muted">BULLETIN DE PAIE</h4>
+            <p>Date : <span th:text="${date}">2025-12-04</span></p>
+        </div>
+    </div>
+
+    <div class="row mb-4 border p-3 mx-0">
+        <div class="col-6">
+            <strong>Matricule :</strong> <span th:text="${emp.id}">001</span><br>
+            <strong>Nom :</strong> <span th:text="${emp.nom}">Nom</span><br>
+            <strong>Prénom :</strong> <span th:text="${emp.prenom}">Prénom</span>
+        </div>
+        <div class="col-6 text-end">
+            <strong>Fonction :</strong> <span th:text="${emp.fonction}">Poste</span><br>
+            <strong>Date Embauche :</strong> <span th:text="${emp.dateRecrutement}">Date</span>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-paie">
+        <thead>
+        <tr>
+            <th style="width: 50%;">Rubrique</th>
+            <th class="text-end">Base</th>
+            <th class="text-end">Taux</th>
+            <th class="text-end">Montant</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>Salaire de Base</td>
+            <td class="text-end">-</td>
+            <td class="text-end">-</td>
+            <td class="text-end" th:text="${#numbers.formatDecimal(salaireBase, 1, 2)}">5000.00</td>
+        </tr>
+        <tr>
+            <td>Prime d'ancienneté</td>
+            <td class="text-end" th:text="${#numbers.formatDecimal(salaireBase, 1, 2)}">Base</td>
+            <td class="text-end" th:text="${tauxAnciennete} + ' %'">10 %</td>
+            <td class="text-end" th:text="${#numbers.formatDecimal(prime, 1, 2)}">500.00</td>
+        </tr>
+
+        <tr class="fw-bold bg-light">
+            <td>SALAIRE BRUT GLOBAL</td>
+            <td></td>
+            <td></td>
+            <td class="text-end" th:text="${#numbers.formatDecimal(salaireBrut, 1, 2)}">5500.00</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="row mt-4">
+        <div class="col-6">
+            <p class="small text-muted">
+                Mode de paiement : Virement bancaire<br>
+                Ce bulletin doit être conservé sans limitation de durée.
+            </p>
+            <br><br>
+            <p><strong>Signature de l'employeur :</strong></p>
+        </div>
+        <div class="col-6">
+            <div class="total-box">
+                <h5 class="mb-0">NET À PAYER</h5>
+                <h2 class="fw-bold mb-0" th:text="${#numbers.formatDecimal(salaireNet, 1, 2)} + ' DH'">
+                    5129.30 DH
+                </h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    window.onload = function() {
+    };
+</script>
+
+</body>
+</html>
